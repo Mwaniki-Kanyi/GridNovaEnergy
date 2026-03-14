@@ -1,4 +1,15 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Scroll Progress Bar
+    const progressBar = document.querySelector('.scroll-progress');
+    window.addEventListener('scroll', () => {
+        const h = document.documentElement, 
+              b = document.body,
+              st = 'scrollTop',
+              sh = 'scrollHeight';
+        const percent = (h[st]||b[st]) / ((h[sh]||b[sh]) - h.clientHeight) * 100;
+        if (progressBar) progressBar.style.width = percent + '%';
+    });
+
     // Navbar Scroll Effect
     const navbar = document.querySelector('.navbar');
     window.addEventListener('scroll', () => {
@@ -9,23 +20,44 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Intersection Observer for Reveal Animations
+    // Parallax Effect
+    window.addEventListener('scroll', () => {
+        const scrolled = window.scrollY;
+        const parallaxElements = document.querySelectorAll('.parallax-bg');
+        
+        parallaxElements.forEach(el => {
+            const speed = el.dataset.speed || 0.5;
+            el.style.transform = `translateY(${scrolled * speed}px)`;
+        });
+        
+        // Dynamic Parallax for floating elements
+        const floatingElements = document.querySelectorAll('.floating');
+        floatingElements.forEach((el, index) => {
+            const speed = (index + 1) * 0.1;
+            const offset = scrolled * speed;
+            el.style.transform = `translateY(${-offset}px) rotate(${offset * 0.05}deg)`;
+        });
+    });
+
+    // Intersection Observer for Reveal Animations (Organic Stagger)
     const observerOptions = {
         threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
+        rootMargin: '0px 0px -100px 0px'
     };
 
     const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
+        entries.forEach((entry, index) => {
             if (entry.isIntersecting) {
-                entry.target.classList.add('active');
-                // Once it's revealed, we don't need to observe it anymore
+                // Add a small delay for staggered effect even if not explicitly set
+                setTimeout(() => {
+                    entry.target.classList.add('active');
+                }, index * 100);
                 observer.unobserve(entry.target);
             }
         });
     }, observerOptions);
 
-    const revealElements = document.querySelectorAll('.reveal-text, .fade-in, .reveal-up, .reveal-left, .reveal-right');
+    const revealElements = document.querySelectorAll('.reveal-text, .fade-in, .reveal-up, .reveal-left, .reveal-right, .reveal-scale');
     revealElements.forEach(el => observer.observe(el));
 
     // Smooth Scroll for Navigation

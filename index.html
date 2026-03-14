@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="scroll-progress"></div>
     <header class="navbar">
         <div class="container">
             <div class="logo">
@@ -29,7 +30,7 @@
 
     <main>
         <section class="hero">
-            <div class="hero-bg" id="hero-bg" style="background-image: url('assets/hero_bg.png'); background-size: cover; background-position: center; opacity: 0.6;"></div>
+            <div class="hero-bg parallax-bg" id="hero-bg" data-speed="0.5"></div>
             <div class="container">
                 <div class="hero-content">
                     <h1 class="reveal-text">Powering <span class="highlight">communities</span>.<br>Empowering <span class="highlight">futures</span>.</h1>
@@ -43,6 +44,7 @@
         </section>
 
         <section id="mission" class="mission">
+            <div class="section-bg-leaf floating" style="top: 10%; right: -5%;"></div>
             <div class="container">
                 <div class="section-header">
                     <h2 class="reveal-text">Designing a Sustainable Future</h2>
@@ -64,6 +66,7 @@
         </section>
 
         <section id="prototype" class="prototype">
+            <div class="section-bg-leaf floating" style="bottom: 10%; left: -5%;"></div>
             <div class="container">
                 <div class="prototype-layout">
                     <div class="prototype-info reveal-left">
@@ -89,17 +92,17 @@
                     <p>Scaling our impact through advanced technology and diverse renewable sources.</p>
                 </div>
                 <div class="roadmap-grid">
-                    <div class="roadmap-item glass reveal-up">
+                    <div class="roadmap-item glass reveal-scale">
                         <div class="roadmap-icon">🛰️</div>
                         <h3>Smart Microgrids</h3>
                         <p>WiFi/GPRS monitoring & PAYG billing systems.</p>
                     </div>
-                    <div class="roadmap-item glass reveal-up">
+                    <div class="roadmap-item glass reveal-scale" style="transition-delay: 0.2s;">
                         <div class="roadmap-icon">💨</div>
                         <h3>Wind Energy</h3>
                         <p>Harnessing wind power for enhanced reliability.</p>
                     </div>
-                    <div class="roadmap-item glass reveal-up">
+                    <div class="roadmap-item glass reveal-scale" style="transition-delay: 0.4s;">
                         <div class="roadmap-icon">💧</div>
                         <h3>Hydrogen</h3>
                         <p>Exploring long-term storage and clean fuel.</p>

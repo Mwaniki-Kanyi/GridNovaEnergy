@@ -4,13 +4,28 @@
     --accent: #fbbf24; /* Sun Gold */
     --accent-glow: rgba(251, 191, 36, 0.3);
     --bg-dark: #020617; /* Very Dark Navy/Slate */
+    --bg-surface: #030a1c;
     --text-light: #f8fafc;
     --text-dim: #94a3b8;
     --glass: rgba(255, 255, 255, 0.03);
     --glass-border: rgba(255, 255, 255, 0.1);
     --font-main: 'Outfit', sans-serif;
-    --transition-slow: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    --transition-med: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-slow: 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-med: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    --noise: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: var(--noise);
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 9999;
 }
 
 * {
@@ -21,7 +36,7 @@
 
 html {
     scroll-behavior: smooth;
-    background-color: var(--bg-dark);
+    background-color: #043a2b; /* Emerald base */
     color: var(--text-light);
     font-family: var(--font-main);
     overflow-x: hidden;
@@ -29,6 +44,49 @@ html {
 
 body {
     line-height: 1.6;
+    background: #043a2b;
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.2) 0, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(255, 255, 255, 0.05) 0, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.1) 0, transparent 50%),
+        radial-gradient(at 0% 100%, rgba(255, 255, 255, 0.05) 0, transparent 50%),
+        linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.03) 40%, transparent 60%);
+    background-attachment: fixed;
+    position: relative;
+    min-height: 100vh;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: 
+        radial-gradient(ellipse at center, rgba(16, 185, 129, 0.08) 0%, transparent 70%),
+        repeating-linear-gradient(45deg, transparent, transparent 100px, rgba(255, 255, 255, 0.01) 100px, rgba(255, 255, 255, 0.01) 102px);
+    z-index: -2;
+    animation: rotateBg 100s infinite linear;
+    pointer-events: none;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: var(--noise);
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+@keyframes rotateBg {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
 }
 
 .container {
@@ -126,11 +184,28 @@ nav a:hover {
     left: 0;
     width: 100%;
     height: 100%;
-    background: radial-gradient(circle at 70% 30%, var(--primary) 0%, transparent 50%),
-                radial-gradient(circle at 20% 70%, #0c4a6e 0%, transparent 50%);
-    opacity: 0.4;
-    filter: blur(60px);
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(16, 185, 129, 0.1) 0%, transparent 40%);
+    opacity: 1;
     z-index: -1;
+    animation: backgroundPulse 15s infinite alternate ease-in-out;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, rgba(4, 58, 43, 0.5));
+    z-index: -1;
+}
+
+@keyframes backgroundPulse {
+    0% { transform: scale(1); filter: brightness(0.8) saturate(1); }
+    100% { transform: scale(1.05); filter: brightness(1) saturate(1.2); }
 }
 
 .hero-content h1 {
@@ -239,6 +314,25 @@ section {
 
 .mission-card p {
     color: var(--text-dim);
+}
+
+@media (max-width: 768px) {
+    .hero-content h1 { font-size: 3rem; }
+    .mission-grid, .prototype-layout, .roadmap-grid, .team-grid {
+        grid-template-columns: 1fr;
+    }
+    nav { display: none; }
+}
+
+/* Scroll Progress Bar */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: linear-gradient(to right, var(--primary-light), var(--accent));
+    z-index: 2000;
 }
 
 /* Prototype Section */
@@ -397,10 +491,35 @@ section {
     transform: translate(0, 0);
 }
 
-@media (max-width: 768px) {
-    .hero-content h1 { font-size: 3rem; }
-    .mission-grid, .prototype-layout, .roadmap-grid, .team-grid {
-        grid-template-columns: 1fr;
-    }
-    nav { display: none; }
+.parallax-bg {
+    will-change: transform;
+    transition: transform 0.1s linear;
+}
+
+.floating {
+    will-change: transform;
+    transition: transform 0.1s linear;
+}
+
+.reveal-scale {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: var(--transition-slow);
+}
+
+.active.reveal-scale {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Biophilic Section Backgrounds */
+.section-bg-leaf {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, var(--primary-light) 0%, transparent 70%);
+    filter: blur(80px);
+    opacity: 0.15;
+    z-index: -1;
+    pointer-events: none;
 }
