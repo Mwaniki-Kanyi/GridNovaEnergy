@@ -1,9 +1,13 @@
 :root {
-    --primary: #064e3b; /* Deep Forest Green */
-    --primary-light: #10b981; /* Emerald */
-    --accent: #fbbf24; /* Sun Gold */
+    --primary: #064e3b;
+    /* Deep Forest Green */
+    --primary-light: #10b981;
+    /* Emerald */
+    --accent: #fbbf24;
+    /* Sun Gold */
     --accent-glow: rgba(251, 191, 36, 0.3);
-    --bg-dark: #020617; /* Very Dark Navy/Slate */
+    --bg-dark: #020617;
+    /* Very Dark Navy/Slate */
     --bg-surface: #030a1c;
     --text-light: #f8fafc;
     --text-dim: #94a3b8;
@@ -36,7 +40,8 @@ body::before {
 
 html {
     scroll-behavior: smooth;
-    background-color: #043a2b; /* Emerald base */
+    background-color: #043a2b;
+    /* Emerald base */
     color: var(--text-light);
     font-family: var(--font-main);
     overflow-x: hidden;
@@ -45,7 +50,7 @@ html {
 body {
     line-height: 1.6;
     background: #043a2b;
-    background-image: 
+    background-image:
         radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.2) 0, transparent 50%),
         radial-gradient(at 100% 0%, rgba(255, 255, 255, 0.05) 0, transparent 50%),
         radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.1) 0, transparent 50%),
@@ -63,7 +68,7 @@ body::before {
     left: -50%;
     width: 200%;
     height: 200%;
-    background: 
+    background:
         radial-gradient(ellipse at center, rgba(16, 185, 129, 0.08) 0%, transparent 70%),
         repeating-linear-gradient(45deg, transparent, transparent 100px, rgba(255, 255, 255, 0.01) 100px, rgba(255, 255, 255, 0.01) 102px);
     z-index: -2;
@@ -85,8 +90,13 @@ body::after {
 }
 
 @keyframes rotateBg {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 .container {
@@ -99,9 +109,11 @@ body::after {
 ::-webkit-scrollbar {
     width: 6px;
 }
+
 ::-webkit-scrollbar-track {
     background: var(--bg-dark);
 }
+
 ::-webkit-scrollbar-thumb {
     background: var(--primary);
     border-radius: 10px;
@@ -145,9 +157,19 @@ body::after {
     letter-spacing: -0.5px;
 }
 
-.logo .grid { color: var(--text-light); }
-.logo .nova { color: var(--primary-light); }
-.logo .energy { color: var(--accent); font-weight: 300; margin-left: 4px; }
+.logo .grid {
+    color: var(--text-light);
+}
+
+.logo .nova {
+    color: var(--primary-light);
+}
+
+.logo .energy {
+    color: var(--accent);
+    font-weight: 300;
+    margin-left: 4px;
+}
 
 nav ul {
     display: flex;
@@ -184,7 +206,7 @@ nav a:hover {
     left: 0;
     width: 100%;
     height: 100%;
-    background: 
+    background:
         radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.05) 0%, transparent 40%),
         radial-gradient(circle at 80% 70%, rgba(16, 185, 129, 0.1) 0%, transparent 40%);
     opacity: 1;
@@ -204,8 +226,15 @@ nav a:hover {
 }
 
 @keyframes backgroundPulse {
-    0% { transform: scale(1); filter: brightness(0.8) saturate(1); }
-    100% { transform: scale(1.05); filter: brightness(1) saturate(1.2); }
+    0% {
+        transform: scale(1);
+        filter: brightness(0.8) saturate(1);
+    }
+
+    100% {
+        transform: scale(1.05);
+        filter: brightness(1) saturate(1.2);
+    }
 }
 
 .hero-content h1 {
@@ -317,11 +346,20 @@ section {
 }
 
 @media (max-width: 768px) {
-    .hero-content h1 { font-size: 3rem; }
-    .mission-grid, .prototype-layout, .roadmap-grid, .team-grid {
+    .hero-content h1 {
+        font-size: 3rem;
+    }
+
+    .mission-grid,
+    .prototype-layout,
+    .roadmap-grid,
+    .team-grid {
         grid-template-columns: 1fr;
     }
-    nav { display: none; }
+
+    nav {
+        display: none;
+    }
 }
 
 /* Scroll Progress Bar */
@@ -417,8 +455,8 @@ section {
 }
 
 .avatar {
-    width: 150px;
-    height: 150px;
+    width: 200px;
+    height: 200px;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -427,7 +465,17 @@ section {
     font-weight: 700;
     color: var(--primary-light);
     border: 2px solid var(--glass-border);
+    overflow: hidden;
+    /* Ensure image doesn't overflow */
     transition: var(--transition-med);
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    /* Ensure the top (head) is visible */
 }
 
 .team-card:hover .avatar {
